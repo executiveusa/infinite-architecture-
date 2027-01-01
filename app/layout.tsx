@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 import NavBar from '@/components/shared/NavBar'
 import Footer from '@/components/shared/Footer'
+import { LanguageProvider } from '@/lib/language'
 
 export const metadata: Metadata = {
   title: {
@@ -47,9 +48,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="bg-bg-base font-sans text-ia-text antialiased">
-        <NavBar />
-        <main>{children}</main>
-        <Footer />
+        <LanguageProvider>
+          <NavBar />
+          <main>{children}</main>
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   )

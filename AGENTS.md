@@ -2,6 +2,10 @@
 
 This file contains rules every coding or content agent must know on every turn. Task-specific methods live in `/skills` or `docs/SKILL_ORCHESTRATION.md` and are loaded only when needed.
 
+## Entry order
+
+Read AGENTS.md → ICMR.yaml → CONTEXT.md, then the pinned House router at .vibe/skills/vibe-engineering/SKILL.md. Preserve the project rules below.
+
 ## Mission
 
 Build Infinite Architecture into a paid biophilic concept-design and project-coordination studio for Airbnbs, glamping retreats, off-grid properties, landowners, and real-estate agents, beginning in Puerto Vallarta.

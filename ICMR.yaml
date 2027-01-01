@@ -1,0 +1,71 @@
+icmr_version: "1.0"
+identity:
+  name: "Infinite Architecture"
+  purpose: "Deliver paid biophilic opportunity scans and qualified local project coordination with evidence."
+  mode: "brownfield"
+  schema: ".vibe/icmr.schema.json"
+detection:
+  subject_kind: "mixed"
+  primary_form: "composite"
+  nested_forms: ["context-map", "pipeline", "knowledge-bundle"]
+  role_topology: "role-chain"
+  execution_topology: "agent-led-human-gated"
+  state_topology: "mixed-state"
+  confidence: 0.95
+  assumptions:
+    - "Existing Next.js public site and private project workflow share the repository; preserve separation."
+    - "Seven existing domain workflows are not replaced by a generic new factory scaffold."
+    - "Production, spending and regulated conclusions remain human gated."
+routing:
+  entry: "AGENTS.md"
+  workspace_contract: "CONTEXT.md"
+  current_state: "ROADMAP.md"
+  routes:
+    - id: "company-workflows"
+      path: "icm/CONTEXT.md"
+      when: "Demand, project qualification, scan, concept, sourcing, delivery or proof."
+    - id: "public-ui"
+      path: "STYLE_GUIDE.md"
+      when: "Public website UI or translation."
+    - id: "engineering"
+      path: "docs/SKILL_ORCHESTRATION.md"
+      when: "Implement or verify governed software work."
+roles:
+  - id: "builder"
+    outcome: "Implement a bounded approved slice and provide testable evidence."
+    authority: ["inspect", "propose", "prepare isolated candidate"]
+    forbidden: ["self-approve", "expose private data", "unapproved release"]
+    inputs: ["AGENTS.md", "CONTEXT.md", "ICMR.yaml", "approved scope"]
+    outputs: ["candidate", "proof", "rollback"]
+    escalate_when: ["scope or security ambiguity", "missing independent review"]
+    proof: ["build", "typecheck", "lint", "browser proof", "audit"]
+contracts:
+  - id: "step-0-detect"
+    job: "Validate actual brownfield context before governed writes."
+    context:
+      include: ["AGENTS.md", "CONTEXT.md", "ROADMAP.md", "icm/CONTEXT.md"]
+      exclude: ["secrets", "private customer records", "unrelated workflows"]
+    inputs: ["owner-approved bounded scope", "existing repository state"]
+    process: ["detect topology", "validate actual paths", "claim ready Bead", "route smallest contract"]
+    outputs: ["ICMR.yaml", "proof receipt"]
+    validation: ["pinned canonical ICMR CLI and JSON schema", "actual route walk"]
+    gate:
+      required: true
+      approver: "independent reviewer or authorized human"
+gates:
+  - id: "step-0"
+    rule: "Validate canonical Step 0 and actual paths; maintain a real Beads ledger."
+  - id: "review"
+    rule: "No merge/release without required independent proof and owner authority."
+proof:
+  required: ["Step0 validated", "lint/typecheck/build", "security audit", "browser acceptance", "independent review"]
+  evidence_paths: ["docs/evidence/"]
+  completion_rule: "A local build does not establish deployed behavior; verify exact revision after authorized release."
+sovereignty:
+  owner_controls: ["code", "domain", "hosting", "database", "credentials", "data"]
+  secrets_policy: "never-store-secret-values"
+  irreversible_actions: "human-approval-required-unless-explicitly-delegated"
+rollback:
+  strategy: "Revert only bounded reviewed commits; retain baseline SHA."
+  instructions: ["Preserve baseline f239f0c34ad140a36e074e75b8fb2ee58d6ed7d0", "Do not force push or reset production."]
+outputs: ["ICMR.yaml", "candidate", "evidence", "rollback"]

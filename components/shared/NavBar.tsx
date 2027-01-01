@@ -5,19 +5,25 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/lib/language";
 
 const NAV_LINKS = [
-  { href: "/#studio", label: "Studio" },
-  { href: "/#offer", label: "The Scan" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/#systems", label: "Living Systems" },
-  { href: "/field-notes", label: "Field Notes" },
+  { href: "/#studio", en: "Studio", es: "Estudio" },
+  { href: "/#offer", en: "The Scan", es: "El Escaneo" },
+  { href: "/portfolio", en: "Portfolio", es: "Portafolio" },
+  { href: "/#systems", en: "Living Systems", es: "Sistemas Vivos" },
+  { href: "/field-notes", en: "Field Notes", es: "Notas de Campo" },
 ];
 
 export default function NavBar() {
   const pathname = usePathname();
+  const { lang, setLang } = useLanguage();
+  const isEs = lang === "es";
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [menuPath, setMenuPath] = useState<string | null>(null);
+  const open = menuPath === pathname;
+  if (menuPath !== null && menuPath !== pathname) setMenuPath(null);
+  const setOpen = (next: boolean) => setMenuPath(next ? pathname : null);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 36);
@@ -25,10 +31,6 @@ export default function NavBar() {
     window.addEventListener("scroll", handler, { passive: true });
     return () => window.removeEventListener("scroll", handler);
   }, []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   if (pathname.startsWith("/dashboard")) return null;
 
@@ -78,7 +80,7 @@ export default function NavBar() {
           className="hidden items-center gap-7 lg:flex"
           aria-label="Primary navigation"
         >
-          {NAV_LINKS.map(({ href, label }) => (
+          {NAV_LINKS.map(({ href, en, es }) => (
             <Link
               key={href}
               href={href}
@@ -87,12 +89,27 @@ export default function NavBar() {
                 !isHome && pathname === href ? "opacity-100" : "opacity-80",
               )}
             >
-              {label}
+              {isEs ? es : en}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden items-center gap-3 lg:flex">
+          <button
+            type="button"
+            onClick={() => setLang(isEs ? "en" : "es")}
+            aria-label={isEs ? "Switch to English" : "Cambiar a Español"}
+            className={cn(
+              "inline-flex min-h-11 min-w-11 items-center justify-center border px-3 py-2 text-[0.7rem] font-medium uppercase tracking-[0.14em] transition-colors",
+              editorialState
+                ? "border-white/[0.45] text-ia-paper hover:bg-white hover:text-ia-ink"
+                : isEditorial
+                  ? "border-ia-line text-ia-ink hover:border-ia-ink"
+                  : "border-ia-border text-ia-text hover:border-ia-orange",
+            )}
+          >
+            {isEs ? "EN" : "ES"}
+          </button>
           <Link
             href="/#request-scan"
             className={cn(
@@ -104,7 +121,7 @@ export default function NavBar() {
                   : "border-ia-border text-ia-text hover:border-ia-orange hover:text-ia-orange",
             )}
           >
-            Request a scan
+            {isEs ? "Solicitar escaneo" : "Request a scan"}
             <ArrowUpRight
               size={14}
               className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -112,16 +129,26 @@ export default function NavBar() {
           </Link>
         </div>
 
-        <button
-          type="button"
-          className="inline-flex min-h-11 min-w-11 items-center justify-center lg:hidden"
-          onClick={() => setOpen((value) => !value)}
-          aria-expanded={open}
-          aria-controls="mobile-navigation"
-          aria-label={open ? "Close menu" : "Open menu"}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <button
+            type="button"
+            onClick={() => setLang(isEs ? "en" : "es")}
+            aria-label={isEs ? "Switch to English" : "Cambiar a Español"}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center text-xs font-medium uppercase tracking-[0.14em]"
+          >
+            {isEs ? "EN" : "ES"}
+          </button>
+          <button
+            type="button"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            aria-label={open ? "Close menu" : "Open menu"}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
 
       {open && (
@@ -138,7 +165,7 @@ export default function NavBar() {
             className="mx-auto flex max-w-[1540px] flex-col"
             aria-label="Mobile navigation"
           >
-            {NAV_LINKS.map(({ href, label }) => (
+            {NAV_LINKS.map(({ href, en, es }) => (
               <Link
                 key={href}
                 href={href}
@@ -148,7 +175,7 @@ export default function NavBar() {
                 )}
                 onClick={() => setOpen(false)}
               >
-                {label}
+                {isEs ? es : en}
               </Link>
             ))}
             <Link
@@ -161,7 +188,7 @@ export default function NavBar() {
               )}
               onClick={() => setOpen(false)}
             >
-              Request a scan
+              {isEs ? "Solicitar escaneo" : "Request a scan"}
               <ArrowUpRight size={17} />
             </Link>
           </nav>
